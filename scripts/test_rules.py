@@ -64,6 +64,28 @@ class RuleTests(unittest.TestCase):
                 self.assertEqual(rules.list_path(frozen).read_bytes(), original)
                 self.assertIn("宽泛匹配", report.read_text())
 
+    def test_exclude_filters_and_validates(self):
+        source = {
+            "id": "media",
+            "mode": "track",
+            "kind": "RULE-SET",
+            "url": "https://example.org/media.list",
+            "exclude": ["DOMAIN-SUFFIX,Challenges.Cloudflare.com"],
+        }
+        raw = b"# header\nDOMAIN-SUFFIX,challenges.cloudflare.com\nDOMAIN-SUFFIX,netflix.com\n"
+        filtered = rules.filter_payload(raw, source)
+        self.assertEqual(filtered, b"# header\nDOMAIN-SUFFIX,netflix.com\n")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(rules, "ROOT", root):
+                path = rules.list_path(source)
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.write_bytes(raw)
+                with self.assertRaisesRegex(ValueError, "excluded rule present"):
+                    rules.validate([source], {"media": {"sha256": rules.digest(raw)}})
+                path.write_bytes(filtered)
+                rules.validate([source], {"media": {"sha256": rules.digest(filtered)}})
+
 
 if __name__ == "__main__":
     unittest.main()

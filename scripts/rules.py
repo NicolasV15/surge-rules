@@ -135,11 +135,31 @@ def summarize(source, before, after):
     return source, added_count, removed_count, warnings
 
 
+def exclude_set(source):
+    return {normalize(rule, source["kind"]) for rule in source.get("exclude", [])}
+
+
+def filter_payload(payload, source):
+    excluded = exclude_set(source)
+    if not excluded:
+        return payload
+    kept = []
+    for raw in payload.decode("utf-8-sig").splitlines(keepends=True):
+        line = raw.strip()
+        if line and not line.startswith(("#", ";", "//")):
+            cleaned = re.split(r"\s+//", line, maxsplit=1)[0].rstrip()
+            if normalize(cleaned, source["kind"]) in excluded:
+                continue
+        kept.append(raw)
+    return "".join(kept).encode("utf-8")
+
+
 def retrieve(source):
     payload = subprocess.check_output(
         ["curl", "-fsSL", "--proto", "=https", "--proto-redir", "=https",
          "--retry", "2", "--max-time", "50", "--max-filesize", "30000000", source["url"]]
     )
+    payload = filter_payload(payload, source)
     path = list_path(source)
     before = parse(path.read_bytes(), source["kind"])
     after = parse(payload, source["kind"])
@@ -158,7 +178,11 @@ def validate(sources, snapshots):
             raise ValueError(f"duplicate source {path}")
         expected.add(path)
         payload = path.read_bytes()
-        parse(payload, source["kind"])
+        parsed = parse(payload, source["kind"])
+        excluded = exclude_set(source)
+        leaked = [rule for rule in parsed if rule in excluded]
+        if leaked:
+            raise ValueError(f"excluded rule present in {path.name}: {leaked[0]}")
         if source["mode"] == "track" and snapshots[source["id"]]["sha256"] != digest(payload):
             raise ValueError(f"snapshot checksum mismatch: {path.name}")
     if expected != set((ROOT / "rules").glob("*/*.list")):
