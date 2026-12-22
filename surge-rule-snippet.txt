@@ -13,6 +13,7 @@ RULE-SET,https://raw.githubusercontent.com/NicolasV15/surge-rules/main/local/wec
 RULE-SET,https://raw.githubusercontent.com/NicolasV15/surge-rules/main/rules/manual/youtube.list,YouTube
 RULE-SET,https://raw.githubusercontent.com/NicolasV15/surge-rules/main/rules/manual/bilibili.list,BiliBili
 RULE-SET,https://raw.githubusercontent.com/NicolasV15/surge-rules/main/rules/manual/china-media.list,DIRECT
+DOMAIN-SUFFIX,challenges.cloudflare.com,Proxy
 RULE-SET,https://raw.githubusercontent.com/NicolasV15/surge-rules/main/rules/track/global-media.list,GlobalMedia
 RULE-SET,https://raw.githubusercontent.com/NicolasV15/surge-rules/main/rules/track/google.list,Google
 # Insert local direct/routing exceptions here.

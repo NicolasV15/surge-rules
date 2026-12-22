@@ -86,6 +86,18 @@ class RuleTests(unittest.TestCase):
                 path.write_bytes(filtered)
                 rules.validate([source], {"media": {"sha256": rules.digest(filtered)}})
 
+    def test_exclude_type_validation_and_line_numbers(self):
+        base = {"id": "media", "mode": "track", "kind": "RULE-SET", "url": "https://example.org/media.list"}
+        for bad_exclude in (None, "DOMAIN,example.org", [None], [""], [123]):
+            with self.subTest(exclude=bad_exclude), self.assertRaises(ValueError):
+                rules.exclude_set(dict(base, exclude=bad_exclude))
+        with self.assertRaises(ValueError):
+            rules.exclude_set(dict(base, kind="DOMAIN-SET", exclude="localhost"))
+
+        source = dict(base, exclude=["DOMAIN-SUFFIX,challenges.cloudflare.com"])
+        with self.assertRaisesRegex(ValueError, r"line 2: unknown rule type: BAD"):
+            rules.filter_payload(b"# header\nBAD,foo\nDOMAIN,example.org\n", source)
+
 
 if __name__ == "__main__":
     unittest.main()

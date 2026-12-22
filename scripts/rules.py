@@ -136,7 +136,20 @@ def summarize(source, before, after):
 
 
 def exclude_set(source):
-    return {normalize(rule, source["kind"]) for rule in source.get("exclude", [])}
+    if "exclude" not in source:
+        return set()
+    raw_exclude = source["exclude"]
+    if not isinstance(raw_exclude, list):
+        raise ValueError(f"{source['id']}: exclude must be a list of rule strings")
+    result = set()
+    for index, rule in enumerate(raw_exclude):
+        if not isinstance(rule, str) or not rule.strip():
+            raise ValueError(f"{source['id']}: exclude[{index}] must be a non-empty string")
+        try:
+            result.add(normalize(rule.strip(), source["kind"]))
+        except ValueError as error:
+            raise ValueError(f"{source['id']}: exclude[{index}]: {error}") from error
+    return result
 
 
 def filter_payload(payload, source):
@@ -144,11 +157,15 @@ def filter_payload(payload, source):
     if not excluded:
         return payload
     kept = []
-    for raw in payload.decode("utf-8-sig").splitlines(keepends=True):
+    for number, raw in enumerate(payload.decode("utf-8-sig").splitlines(keepends=True), 1):
         line = raw.strip()
         if line and not line.startswith(("#", ";", "//")):
             cleaned = re.split(r"\s+//", line, maxsplit=1)[0].rstrip()
-            if normalize(cleaned, source["kind"]) in excluded:
+            try:
+                normalized = normalize(cleaned, source["kind"])
+            except ValueError as error:
+                raise ValueError(f"line {number}: {error}") from error
+            if normalized in excluded:
                 continue
         kept.append(raw)
     return "".join(kept).encode("utf-8")

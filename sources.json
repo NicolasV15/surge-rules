@@ -23,7 +23,8 @@
     "mode": "track",
     "kind": "RULE-SET",
     "exclude": [
-      "DOMAIN-SUFFIX,challenges.cloudflare.com"
+      "DOMAIN-SUFFIX,challenges.cloudflare.com",
+      "DOMAIN,challenges.cloudflare.com"
     ]
   },
   {
