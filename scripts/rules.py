@@ -13,7 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = re.compile(r"(?=.{1,253}$)[a-z0-9_][a-z0-9_-]*(?:\.[a-z0-9_][a-z0-9_-]*)*", re.I)
 SIMPLE = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
-          "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP", "USER-AGENT", "PROCESS-NAME"}
+          "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP", "USER-AGENT", "PROCESS-NAME", "DEST-PORT"}
 FLAGS = {"no-resolve", "extended-matching"}
 
 
@@ -73,6 +73,8 @@ def normalize(line, kind):
         value = str(net)
     if rule == "IP-ASN" and not value.isdecimal():
         raise ValueError(f"invalid ASN: {value}")
+    if rule == "DEST-PORT" and (not value.isdecimal() or not (1 <= int(value) <= 65535)):
+        raise ValueError(f"invalid port: {value}")
     if rule in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD"):
         value = value.lower()
     return ",".join([rule, value, *sorted(options)])

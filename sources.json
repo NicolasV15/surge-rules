@@ -106,5 +106,29 @@
     "license": "MIT",
     "mode": "track",
     "kind": "RULE-SET"
+  },
+  {
+    "id": "siri-direct",
+    "url": "https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Siri-Direct.list",
+    "repository": "https://github.com/Kianuni/AppleFlow",
+    "license": "MIT",
+    "mode": "track",
+    "kind": "RULE-SET"
+  },
+  {
+    "id": "apple-pcc",
+    "url": "https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Apple-PCC.list",
+    "repository": "https://github.com/Kianuni/AppleFlow",
+    "license": "MIT",
+    "mode": "track",
+    "kind": "RULE-SET"
+  },
+  {
+    "id": "cn",
+    "url": "https://raw.githubusercontent.com/Blankwonder/surge-list/master/cn.list",
+    "repository": "https://github.com/Blankwonder/surge-list",
+    "license": "MIT",
+    "mode": "track",
+    "kind": "RULE-SET"
   }
 ]

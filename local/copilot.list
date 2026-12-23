@@ -1,0 +1,3 @@
+# GitHub Copilot domains (routed with Microsoft / US-Balancer)
+DOMAIN-SUFFIX,copilot.github.com
+DOMAIN-SUFFIX,githubcopilot.com

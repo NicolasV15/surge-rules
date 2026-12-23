@@ -681,3 +681,18 @@ USER-AGENT,OneDrive*
 USER-AGENT,OneDriveiOSApp*
 PROCESS-NAME,OneDrive
 PROCESS-NAME,OneDriveUpdater
+
+# GLaDOS Microsoft domains
+DOMAIN-SUFFIX,linkedin.com
+DOMAIN-SUFFIX,licdn.com
+DOMAIN-SUFFIX,onedrive.live.com
+DOMAIN-SUFFIX,teams.microsoft.com
+DOMAIN-SUFFIX,copilot.microsoft.com
+DOMAIN-SUFFIX,copilot.cloud.microsoft
+DOMAIN-SUFFIX,copilot.com
+DOMAIN-SUFFIX,copilot-stg.com
+DOMAIN-SUFFIX,sydney.bing.com
+DOMAIN-SUFFIX,xbl.io
+DOMAIN-SUFFIX,minecraftservices.com
+DOMAIN-SUFFIX,minecraft-services.net
+DOMAIN-KEYWORD,msft

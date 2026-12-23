@@ -37,5 +37,14 @@
   },
   "claude-code": {
     "sha256": "1ca1ffbecfb7096fe5967a855bdfc472e6b4458825ce562017e8c28c04d3f0ea"
+  },
+  "siri-direct": {
+    "sha256": "c12bbaba6c1f6580a9d16cdc1f4079e8663e8ecfe3339a783a999f4ce2bcac48"
+  },
+  "apple-pcc": {
+    "sha256": "c9cf0319448ed40abb1fdc1588d95d5b4e51be7a9b9da7cf5b4a8eaef5a31727"
+  },
+  "cn": {
+    "sha256": "b8aa4385d40e152984bf181482333162cae4d9ede9c296adc99a38602308f542"
   }
 }
