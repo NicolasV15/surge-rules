@@ -5,7 +5,11 @@
     "repository": "https://github.com/privacy-protection-tools/anti-AD",
     "license": "MIT",
     "mode": "track",
-    "kind": "DOMAIN-SET"
+    "kind": "DOMAIN-SET",
+    "exclude": [
+      ".mclick.simba.taobao.com",
+      "mclick.simba.taobao.com"
+    ]
   },
   {
     "id": "apple",
