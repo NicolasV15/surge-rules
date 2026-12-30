@@ -8,7 +8,13 @@
     "kind": "DOMAIN-SET",
     "exclude": [
       ".mclick.simba.taobao.com",
-      "mclick.simba.taobao.com"
+      "mclick.simba.taobao.com",
+      ".csp-reporting.cloudflare.com",
+      "csp-reporting.cloudflare.com",
+      ".collector.github.com",
+      "collector.github.com",
+      ".cloudflareinsights.com",
+      "cloudflareinsights.com"
     ]
   },
   {

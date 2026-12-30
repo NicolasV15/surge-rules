@@ -1,0 +1,3 @@
+# Personal proxy supplements (loaded before rules/track/proxy.list)
+DOMAIN-SUFFIX,macked.app
+DOMAIN-SUFFIX,macked.site

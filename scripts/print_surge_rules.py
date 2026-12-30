@@ -11,7 +11,7 @@ ORDER = [
     "github", "microsoft", "telegram", "local/wechat",
     "youtube", "bilibili", "china-media", "global-media", "google",
     "# Insert local direct/routing exceptions here.",
-    "proxy", "china-asn",
+    "local/proxy-extra", "proxy", "china-asn",
     "# Insert existing China fallback, LAN and FINAL rules here.",
 ]
 POLICY = {
@@ -30,6 +30,7 @@ POLICY = {
     "china-media": "DIRECT",
     "global-media": "GlobalMedia",
     "google": "Google",
+    "local/proxy-extra": "Proxy",
     "proxy": "Proxy,extended-matching",
     "china-asn": "DIRECT,extended-matching",
 }
