@@ -1,6 +1,6 @@
 {
   "anti-ad": {
-    "sha256": "18f4c645ab71850aa59db2aafb093a1e2ce4d171cd9a112a48322a465dcbfc7b"
+    "sha256": "a62ccb1e2f5df9f425caaa7b872811afe28691d626eabb12d82786ce9b59bb96"
   },
   "apple": {
     "sha256": "e45e27cd85b876512dec54589fe2e0a5dc271eed4942016f023d43d5bb5a68a3"
@@ -42,7 +42,7 @@
     "sha256": "c12bbaba6c1f6580a9d16cdc1f4079e8663e8ecfe3339a783a999f4ce2bcac48"
   },
   "apple-pcc": {
-    "sha256": "c9cf0319448ed40abb1fdc1588d95d5b4e51be7a9b9da7cf5b4a8eaef5a31727"
+    "sha256": "f50cf720140bd30ccf8452e4ffc38cc7ef5ab438194253530a888393190da13d"
   },
   "cn": {
     "sha256": "b8aa4385d40e152984bf181482333162cae4d9ede9c296adc99a38602308f542"
